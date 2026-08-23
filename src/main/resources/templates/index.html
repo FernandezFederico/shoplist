@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title></title>
+    <link th:href="@{/style.css}" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+        <a class="logo" href="/products">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#000000"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M6 2L3 6v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6l-3-4H6zM3.8 6h16.4M16 10a4 4 0 1 1-8 0"
+            />
+          </svg>
+          Shoplist App</a
+        >
+      <div class="row">
+      <nav>
+        <ul class="mx-1">
+          <li><a th:href="@{/history}">History</a></li>
+        </ul>
+      </nav>
+      <form action="/products/clear" method="post">
+        <button type="submit">Clear</button>
+      </form>
+      </div>
+    </header>
+
+    <main class="p-1">
+      <section class="border mb-1 p-1">
+        <h2>New Product</h2>
+        <form
+          class="col"
+          th:action="@{/products/add}"
+          th:object="${newProduct}"
+          method="post"
+        >
+          <label class="w-100" for="name">Name:</label>
+          <input class="size-10" type="text" th:field="*{name}" />
+          <label class="w-100" for="price">Price:</label>
+          <input class="size-10 mb-1" type="number" th:field="*{price}" />
+          <button class="w-100" type="submit">Add</button>
+        </form>
+      </section>
+
+      <section class="mb-1">
+        <h2>Products</h2>
+        <div
+          class="flex mb-05 border p-1"
+          th:each="product, status : ${productList}"
+          th:if="${!product.bought}"
+        >
+          <div>
+            <form
+              th:id="'toggle' + ${product.id}"
+              th:action="@{/products/toggle/{id}(id = ${product.id})}"
+              method="post"
+            ></form>
+            <button
+              class="mb-05"
+              th:form="'toggle' + ${product.id}"
+              type="submit"
+              name="bought"
+              th:value="${product.bought} ? '✗' : '✓'"
+              th:text="${product.bought} ? '✗' : '✓'"
+            >
+              YES/NO
+            </button>
+          </div>
+          <div class="mb-05" th:text="${product.name}"></div>
+          <input
+            class="size-10 mb-05"
+            th:form="'toggle' + ${product.id}"
+            type="number"
+            name="price"
+            th:value="${product.price}"
+          />
+          <input
+            class="size-10 mb-05"
+            th:form="'toggle' + ${product.id}"
+            type="text"
+            name="store"
+            th:value="${product.store}"
+          />
+          <form
+            class="mb-05"
+            th:action="@{/products/delete/{id}(id = ${product.id})}"
+            method="post"
+          >
+             <button type="submit">Delete</button>
+          </form>
+        </div>
+      </section>
+
+      <section>
+        <h2>Bought Products</h2>
+        <div>
+            <div class="flex mb-1 border p-1" th:each="product : ${productList}" th:if="${product.bought}">
+              <div class="mb-05">
+                <form
+                  th:id="'toggle' + ${product.id}"
+                  th:action="@{/products/toggle/{id}(id = ${product.id})}"
+                  method="post"
+                ></form>
+                <button
+                  th:form="'toggle' + ${product.id}"
+                  type="submit"
+                  name="bought"
+                  th:value="${product.bought} ? '✗' : '✓'"
+                  th:text="${product.bought} ? '✗' : '✓'"
+                >
+                  YES/NO
+              </div>
+              <div th:text="${product.name}"></div>
+                <input
+                  class="size-10 mb-05"
+                  th:form="'toggle' + ${product.id}"
+                  type="number"
+                  name="price"
+                  th:value="${product.price}"
+                  readonly
+                />
+                <input
+                  class="size-10 mb-05"
+                  th:form="'toggle' + ${product.id}"
+                  type="text"
+                  name="store"
+                  th:value="${product.store}"
+                  readonly
+                />
+              <div>
+                <form
+                  th:action="@{/products/delete/{id}(id = ${product.id})}"
+                  method="post"
+                >
+                  <button type="submit">Delete</button>
+                </form>
+              </div>
+            </div>
+      </section>
+    </main>
+  </body>
+</html>

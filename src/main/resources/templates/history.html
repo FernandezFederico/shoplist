@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title></title>
+    <link th:href="@{/style.css}" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="flex">
+      <div class="row mb-05">
+        <a class="logo" href="/products">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#000000"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M6 2L3 6v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6l-3-4H6zM3.8 6h16.4M16 10a4 4 0 1 1-8 0"
+            />
+          </svg>
+          Shoplist App</a
+        >
+        <nav>
+          <ul>
+            <li>
+              <a th:href="@{/products}">Products</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <form class="mb-05" th:action="@{/history}" method="get">
+        <input type="text" name="filter" th:value="${filter}" />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <main>
+      <section>
+        <h2>Shopping List</h2>
+        <div class="txt-center">
+          <div class="history-grid mb-05 p-1 border-2 bg-1 font-bold">
+            <span class="brd-r1 flex">
+              Name
+              <a
+                th:if="${sort != 'name_asc' && sort != 'name_desc'}"
+                th:href="@{/history(sort='name_asc',filter=${filter})}"
+                >^</a
+              >
+              <a
+                th:if="${sort == 'name_asc'}"
+                th:href="@{/history(sort='name_desc',filter=${filter})}"
+                >v</a
+              >
+              <a
+                th:if="${sort == 'name_desc'}"
+                th:href="@{/history(sort='',filter=${filter})}"
+                >x</a
+              >
+            </span>
+            <span class="brd-r1 flex">
+              Price
+              <a
+                th:if="${sort != 'price_asc' && sort != 'price_desc'}"
+                th:href="@{/history(sort='price_asc',filter=${filter})}"
+                >^</a
+              >
+              <a
+                th:if="${sort == 'price_asc'}"
+                th:href="@{/history(sort='price_desc',filter=${filter})}"
+                >v</a
+              >
+              <a
+                th:if="${sort == 'price_desc'}"
+                th:href="@{/history(sort='',filter=${filter})}"
+                >x</a
+              >
+            </span>
+            <span class="brd-r1 flex">
+              Store
+              <a
+                th:if="${sort != 'store_asc' && sort != 'store_desc'}"
+                th:href="@{/history(sort='store_asc',filter=${filter})}"
+                >^</a
+              >
+              <a
+                th:if="${sort == 'store_asc'}"
+                th:href="@{/history(sort='store_desc',filter=${filter})}"
+                >v</a
+              >
+              <a
+                th:if="${sort == 'store_desc'}"
+                th:href="@{/history(sort='',filter=${filter})}"
+                >x</a
+              >
+            </span>
+            <span class="brd-r1 flex">
+              Date
+              <a
+                th:if="${sort != 'date_asc' && sort != 'date_desc'}"
+                th:href="@{/history(sort='date_asc',filter=${filter})}"
+                >^</a
+              >
+              <a
+                th:if="${sort == 'date_asc'}"
+                th:href="@{/history(sort='date_desc',filter=${filter})}"
+                >v</a
+              >
+              <a
+                th:if="${sort == 'date_desc'}"
+                th:href="@{/history(sort='',filter=${filter})}"
+                >x</a
+              >
+            </span>
+            <span>Action</span>
+          </div>
+          <div class="list">
+            <div
+              class="history-grid mb-05 border"
+              th:each="historyEntry : ${historyList}"
+            >
+              <span class="brd-r1" th:text="${historyEntry.name}"></span>
+              <span class="brd-r1" th:text="${historyEntry.price}"></span>
+              <span class="brd-r1" th:text="${historyEntry.store}"></span>
+              <span
+                class="brd-r1"
+                th:text="${historyEntry.purchaseDate}"
+              ></span>
+              <span class="flex p-075">
+                <form
+                  th:action="@{/history/delete/{id}(id = ${historyEntry.id})}"
+                  method="post"
+                >
+                  <button type="submit">X</button>
+                </form>
+                <a th:href="@{/history/open/{id}(id = ${historyEntry.id})}"
+                  >Edit</a
+                >
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="flex bg-1">
+        <div class="updateData" th:if="${isOpen}">
+          <h2>Update data</h2>
+          <p th:text="${entry.name}"></p>
+          <form
+            id="update"
+            th:action="@{/history/update/{id}(id = ${entry.id})}"
+            method="post"
+          >
+            <label class="mb-05" for="name">Name</label>
+            <input
+              class="mb-05"
+              id="name"
+              type="text"
+              name="name"
+              th:value="${entry.name}"
+            />
+            <label class="mb-05" for="price">Price</label>
+            <input
+              class="mb-05"
+              id="price"
+              type="number"
+              name="price"
+              th:value="${entry.price}"
+            />
+            <label class="mb-05" for="store">Store</label>
+            <input
+              class="mb-05"
+              id="store"
+              type="text"
+              name="store"
+              th:value="${entry.store}"
+            />
+            <label for="purchaseDate">Purchase Date</label>
+            <input
+              class="mb-05"
+              id="purchaseDate"
+              type="date"
+              name="purchaseDate"
+              th:value="${entry.purchaseDate}"
+            />
+          </form>
+          <button form="update" type="submit">Update</button>
+          <a th:href="@{/history/close}">X Close</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
