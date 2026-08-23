@@ -9,10 +9,15 @@ import org.springframework.stereotype.Service;
 
 import com.fede_fernandez.shop_list.model.HistoryEntry;
 import com.fede_fernandez.shop_list.model.Product;
+import com.fede_fernandez.shop_list.repository.HistoryEntryRepository;
+
+import lombok.AllArgsConstructor;
 
 @Service
+@AllArgsConstructor
 public class HistoryService {
 
+  private final HistoryEntryRepository historyRepository;
   private List<HistoryEntry> historyList = new ArrayList<>();
   int nextId = 1;
   boolean isOpen = false;
