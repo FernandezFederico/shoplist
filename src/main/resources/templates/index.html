@@ -123,7 +123,8 @@
                 >
                   YES/NO
               </div>
-              <div th:text="${product.name}"></div>
+                <div th:text="${product.name}"></div>
+                <div th:text="${product.id}"></div>
                 <input
                   class="size-10 mb-05"
                   th:form="'toggle' + ${product.id}"

@@ -16,9 +16,9 @@ public class ProductService {
 
   public ProductService(HistoryService historyService) {
     this.historyService = historyService;
-    addProduct(new Product(0, "Product 1", 100.0, false, "Mercadona", LocalDate.now()));
-    addProduct(new Product(0, "Product 2", 200.0, false, "Gadis", LocalDate.now()));
-    addProduct(new Product(0, "Product 3", 300.0, false, "Family", LocalDate.now()));
+    addProduct(new Product(100, "Product 1", 100.0, false, "Mercadona", LocalDate.now()));
+    addProduct(new Product(110, "Product 2", 200.0, false, "Gadis", LocalDate.now()));
+    addProduct(new Product(120, "Product 3", 300.0, false, "Family", LocalDate.now()));
   }
 
   public void addProduct(Product newProduct) {

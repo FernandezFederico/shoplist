@@ -11,15 +11,13 @@ import com.fede_fernandez.shop_list.model.HistoryEntry;
 import com.fede_fernandez.shop_list.model.Product;
 import com.fede_fernandez.shop_list.repository.HistoryEntryRepository;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class HistoryService {
 
-  private final HistoryEntryRepository historyRepository;
-  private List<HistoryEntry> historyList = new ArrayList<>();
-  int nextId = 1;
+  private final HistoryEntryRepository historyEntryRepository;
   boolean isOpen = false;
   int openId = 0;
 
@@ -35,20 +33,19 @@ public class HistoryService {
     return openId;
   }
 
-  public void addHistoryEntry(Product newProduct) {
-    historyList
-        .add(new HistoryEntry(nextId++, newProduct.getId(), newProduct.getName(), newProduct.getPrice(),
-            newProduct.getStore(),
-            LocalDate.now()));
+  public void addHistoryEntry(Product product) {
+    historyEntryRepository
+        .save(new HistoryEntry(0, product.getId(), product.getName(), product.getPrice(),
+            product.getStore(), LocalDate.now()));
   }
 
   public List<HistoryEntry> getHistoryList(String filter, String sort) {
     List<HistoryEntry> filteredlist = new ArrayList<>();
 
     if (filter == null || filter.isEmpty()) {
-      filteredlist = historyList;
+      filteredlist = historyEntryRepository.findAll();
     } else {
-      filteredlist = historyList.stream()
+      filteredlist = historyEntryRepository.findAll().stream()
           .filter(historyEntry -> historyEntry.getName().toLowerCase().contains(filter.toLowerCase()) ||
               historyEntry.getStore().toLowerCase().contains(filter.toLowerCase()) ||
               historyEntry.getPurchaseDate().toString().contains(filter) ||
@@ -86,13 +83,11 @@ public class HistoryService {
   }
 
   public int getProductId(int historyId) {
-    return historyList.stream().filter(historyEntry -> historyEntry.getId() == historyId).findFirst().get()
-        .getProductId();
+    return historyEntryRepository.findById(historyId).get().getProductId();
   }
 
   public void deleteHistoryEntry(int id) {
-    historyList.removeIf(historyEntry -> historyEntry.getProductId() == id);
-
+    historyEntryRepository.deleteById(id);
   }
 
   public void toggleUpdateForm() {
@@ -100,15 +95,16 @@ public class HistoryService {
   }
 
   public HistoryEntry getHistoryEntry(int id) {
-    return historyList.stream().filter(historyEntry -> historyEntry.getId() == id).findFirst().get();
+    return historyEntryRepository.findById(id).get();
   }
 
   public void updateHistoryEntry(int id, String name, double price, String store, LocalDate purchaseDate) {
-    historyList.stream().filter(historyEntry -> historyEntry.getId() == id).findFirst().ifPresent(historyEntry -> {
+    historyEntryRepository.findById(id).ifPresent(historyEntry -> {
       historyEntry.setName(name);
       historyEntry.setPrice(price);
       historyEntry.setStore(store);
       historyEntry.setPurchaseDate(purchaseDate);
+      historyEntryRepository.save(historyEntry);
     });
   }
 
