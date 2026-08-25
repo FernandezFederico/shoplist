@@ -6,6 +6,7 @@ import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.fede_fernandez.shop_list.model.HistoryEntry;
 import com.fede_fernandez.shop_list.model.Product;
@@ -102,6 +103,7 @@ public class HistoryService {
     return historyEntryRepository.findById(id).get();
   }
 
+  @Transactional
   public void updateHistoryEntry(int id, String name, double price, String store, LocalDate purchaseDate) {
     historyEntryRepository.findById(id).ifPresent(historyEntry -> {
       historyEntry.setName(name);

@@ -44,7 +44,8 @@ public class ProductService {
             historyService.addHistoryEntry(product);
           } else {
             product.setBought(false);
-            historyService.deleteHistoryEntry(id);
+            historyService.deleteHistoryEntryByProductId(id);
+            ;
           }
         });
   }
