@@ -90,6 +90,10 @@ public class HistoryService {
     historyEntryRepository.deleteById(id);
   }
 
+  public void deleteHistoryEntryByProductId(int productId) {
+    historyEntryRepository.deleteByProductId(productId);
+  }
+
   public void toggleUpdateForm() {
     isOpen = !isOpen;
   }
