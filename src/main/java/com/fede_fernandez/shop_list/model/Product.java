@@ -1,7 +1,5 @@
 package com.fede_fernandez.shop_list.model;
 
-import java.time.LocalDate;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -22,5 +20,4 @@ public class Product {
   private double price = 0.000;
   private boolean bought = false;
   private String store = "Unassigned";
-  private LocalDate purchaseDate = null;
 }
