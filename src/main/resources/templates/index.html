@@ -50,7 +50,7 @@
           <label class="w-100" for="name">Name:</label>
           <input class="size-10" type="text" th:field="*{name}" />
           <label class="w-100" for="price">Price:</label>
-          <input class="size-10 mb-1" type="number" th:field="*{price}" />
+          <input class="size-10 mb-1" type="number" step="0.01" th:field="*{price}" />
           <button class="w-100" type="submit">Add</button>
         </form>
       </section>
@@ -84,6 +84,7 @@
             class="size-10 mb-05"
             th:form="'toggle' + ${product.id}"
             type="number"
+            step="0.01"
             name="price"
             th:value="${product.price}"
           />
@@ -129,6 +130,7 @@
                   class="size-10 mb-05"
                   th:form="'toggle' + ${product.id}"
                   type="number"
+                  step="0.01"
                   name="price"
                   th:value="${product.price}"
                   readonly
