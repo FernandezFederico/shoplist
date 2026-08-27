@@ -84,7 +84,9 @@ public class HistoryService {
   }
 
   public int getProductId(int historyId) {
-    return historyEntryRepository.findById(historyId).get().getProductId();
+    return historyEntryRepository.findById(historyId).orElseThrow(
+        () -> new IllegalArgumentException("No existe el historial con id " + historyId))
+        .getProductId();
   }
 
   public void deleteHistoryEntry(int id) {
@@ -101,7 +103,8 @@ public class HistoryService {
   }
 
   public HistoryEntry getHistoryEntry(int id) {
-    return historyEntryRepository.findById(id).get();
+    return historyEntryRepository.findById(id).orElseThrow(
+        () -> new IllegalArgumentException("No existe el historial con id " + id));
   }
 
   public void updateHistoryEntry(int id, String name, double price, String store, LocalDate purchaseDate) {
